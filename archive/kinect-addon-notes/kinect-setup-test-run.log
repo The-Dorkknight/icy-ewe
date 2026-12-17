@@ -1,0 +1,286 @@
+Scantastic: Kinect driver setup   Sun Dec 13 23:18:31 GMT 2026
+Log: /home/claude/k2test/setup.log
+Setting up: Kinect v2
+Python for the driver: /home/claude/k2test/env/bin/python (version 3.12)
+
+=== 1/5  Installing build tools and libraries (password may be asked) (23:18:31)
++ apt-get update -qq
++ apt-get install -y build-essential cmake pkg-config git libusb-1.0-0-dev libturbojpeg0-dev libglfw3-dev
+Reading package lists...
+Building dependency tree...
+Reading state information...
+build-essential is already the newest version (12.10ubuntu1).
+cmake is already the newest version (3.28.3-1build7).
+pkg-config is already the newest version (1.8.1-2build1).
+git is already the newest version (1:2.43.0-1ubuntu7.5).
+libusb-1.0-0-dev is already the newest version (2:1.0.27-1).
+libturbojpeg0-dev is already the newest version (1:2.1.5-2ubuntu2).
+libglfw3-dev is already the newest version (3.3.10-1build1).
+0 upgraded, 0 newly installed, 0 to remove and 81 not upgraded.
+
+=== 2/5  Downloading and building libfreenect2 v0.2.1 (the slow step: several minutes) (23:18:34)
++ git clone --depth 1 --branch v0.2.1 https://github.com/OpenKinect/libfreenect2.git /home/claude/k2test/src/libfreenect2
+Cloning into '/home/claude/k2test/src/libfreenect2'...
+Note: switching to 'fd64c5d9b214df6f6a55b4419357e51083f15d93'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Configuring (with OpenGL if available)
++ cmake .. -DCMAKE_INSTALL_PREFIX=/home/claude/k2test/f2 -DBUILD_EXAMPLES=OFF -DBUILD_OPENNI2_DRIVER=OFF -DENABLE_CXX11=ON
+CMake Deprecation Warning at CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test COMPILER_SUPPORTS_CXX11
+-- Performing Test COMPILER_SUPPORTS_CXX11 - Success
+-- Performing Test COMPILER_SUPPORTS_CXX0X
+-- Performing Test COMPILER_SUPPORTS_CXX0X - Success
+-- Performing Test LIBFREENECT2_THREADING_STDLIB
+-- Performing Test LIBFREENECT2_THREADING_STDLIB - Success
+-- using stdlib as threading library
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Checking for module 'libusb-1.0>=1.0.20'
+--   Found libusb-1.0, version 1.0.27
+-- Checking for modules 'libva;libva-drm'
+--   Package 'libva', required by 'virtual:world', not found
+--   Package 'libva-drm', required by 'virtual:world', not found
+-- Could NOT find JPEG (missing: JPEG_LIBRARY JPEG_INCLUDE_DIR) 
+-- Could NOT find TegraJPEG (missing: TegraJPEG_LIBRARIES TegraJPEG_INCLUDE_DIRS TegraJPEG_WORKS) 
+-- Performing Test TURBOJPEG_WORKS
+-- Performing Test TURBOJPEG_WORKS - Success
+-- Found TurboJPEG: /usr/lib/x86_64-linux-gnu/libturbojpeg.so.0  
+-- Checking for module 'glfw3'
+--   Found glfw3, version 3.3.10
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FindOpenGL.cmake:381 (message):
+  Policy CMP0072 is not set: FindOpenGL prefers GLVND by default when
+  available.  Run "cmake --help-policy CMP0072" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  FindOpenGL found both a legacy GL library:
+
+    OPENGL_gl_LIBRARY: /usr/lib/x86_64-linux-gnu/libGL.so
+
+  and GLVND libraries for OpenGL and GLX:
+
+    OPENGL_opengl_LIBRARY: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+    OPENGL_glx_LIBRARY: /usr/lib/x86_64-linux-gnu/libGLX.so
+
+  OpenGL_GL_PREFERENCE has not been set to "GLVND" or "LEGACY", so for
+  compatibility with CMake 3.10 and below the legacy GL library will be used.
+Call Stack (most recent call first):
+  CMakeLists.txt:269 (FIND_PACKAGE)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+-- Looking for CL_VERSION_2_0
+-- Looking for CL_VERSION_2_0 - not found
+-- Looking for CL_VERSION_1_2
+-- Looking for CL_VERSION_1_2 - not found
+-- Looking for CL_VERSION_1_1
+-- Looking for CL_VERSION_1_1 - not found
+-- Looking for CL_VERSION_1_0
+-- Looking for CL_VERSION_1_0 - not found
+-- Could NOT find OpenCL (missing: OpenCL_LIBRARY OpenCL_INCLUDE_DIR) 
+CMake Warning (dev) at CMakeLists.txt:342 (FIND_PACKAGE):
+  Policy CMP0146 is not set: The FindCUDA module is removed.  Run "cmake
+  --help-policy CMP0146" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CUDA_TOOLKIT_ROOT_DIR not found or specified
+-- Could NOT find CUDA (missing: CUDA_TOOLKIT_ROOT_DIR CUDA_NVCC_EXECUTABLE CUDA_INCLUDE_DIRS CUDA_CUDART_LIBRARY) 
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Linking with these libraries: 
+ /usr/lib/x86_64-linux-gnu/libusb-1.0.so
+ /usr/lib/x86_64-linux-gnu/libturbojpeg.so.0
+ /usr/lib/x86_64-linux-gnu/libglfw.so
+ /usr/lib/x86_64-linux-gnu/libGL.so
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Feature list:
+--   CUDA    no
+--   CXX11    yes
+--   Examples    disabled
+--   OpenCL    no
+--   OpenGL    yes
+--   OpenNI2    disabled
+--   TegraJPEG    no
+--   Threading    std::thread
+--   TurboJPEG    yes
+--   VAAPI    no
+--   VideoToolbox    no (Apple only)
+--   streamer_recorder    disabled
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/claude/k2test/src/libfreenect2/build
+Building with 1 job(s). Slow PCs: this really can take 10 minutes or more.
++ nice make -j1
+[  4%] Building CXX object CMakeFiles/generate_resources_tool.dir/tools/generate_resources.cpp.o
+[  8%] Linking CXX executable bin/generate_resources_tool
+[  8%] Built target generate_resources_tool
+[ 13%] Generating resources.inc.h
+[ 17%] Building CXX object CMakeFiles/freenect2.dir/src/transfer_pool.cpp.o
+[ 21%] Building CXX object CMakeFiles/freenect2.dir/src/event_loop.cpp.o
+[ 26%] Building CXX object CMakeFiles/freenect2.dir/src/usb_control.cpp.o
+[ 30%] Building CXX object CMakeFiles/freenect2.dir/src/allocator.cpp.o
+[ 34%] Building CXX object CMakeFiles/freenect2.dir/src/frame_listener_impl.cpp.o
+[ 39%] Building CXX object CMakeFiles/freenect2.dir/src/packet_pipeline.cpp.o
+[ 43%] Building CXX object CMakeFiles/freenect2.dir/src/rgb_packet_stream_parser.cpp.o
+[ 47%] Building CXX object CMakeFiles/freenect2.dir/src/rgb_packet_processor.cpp.o
+[ 52%] Building CXX object CMakeFiles/freenect2.dir/src/depth_packet_stream_parser.cpp.o
+[ 56%] Building CXX object CMakeFiles/freenect2.dir/src/depth_packet_processor.cpp.o
+[ 60%] Building CXX object CMakeFiles/freenect2.dir/src/cpu_depth_packet_processor.cpp.o
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp: In member function 'virtual void libfreenect2::CpuDepthPacketProcessor::loadP0TablesFromCommandResponse(unsigned char*, size_t)':
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp:844:53: warning: taking address of packed member of 'libfreenect2::protocol::P0TablesResponse' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  844 |     flipHorizontal(Mat<uint16_t>(424, 512, p0table->p0table0), impl_->p0_table0);
+      |                                            ~~~~~~~~~^~~~~~~~
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp:845:53: warning: taking address of packed member of 'libfreenect2::protocol::P0TablesResponse' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  845 |     flipHorizontal(Mat<uint16_t>(424, 512, p0table->p0table1), impl_->p0_table1);
+      |                                            ~~~~~~~~~^~~~~~~~
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp:846:53: warning: taking address of packed member of 'libfreenect2::protocol::P0TablesResponse' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  846 |     flipHorizontal(Mat<uint16_t>(424, 512, p0table->p0table2), impl_->p0_table2);
+      |                                            ~~~~~~~~~^~~~~~~~
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp:850:42: warning: taking address of packed member of 'libfreenect2::protocol::P0TablesResponse' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  850 |     Mat<uint16_t> p00(424, 512, p0table->p0table0);
+      |                                 ~~~~~~~~~^~~~~~~~
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp:852:38: warning: taking address of packed member of 'libfreenect2::protocol::P0TablesResponse' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  852 |     Mat<uint16_t>(424, 512, p0table->p0table1).copyTo(impl_->p0_table1);
+      |                             ~~~~~~~~~^~~~~~~~
+/home/claude/k2test/src/libfreenect2/src/cpu_depth_packet_processor.cpp:853:38: warning: taking address of packed member of 'libfreenect2::protocol::P0TablesResponse' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  853 |     Mat<uint16_t>(424, 512, p0table->p0table2).copyTo(impl_->p0_table2);
+      |                             ~~~~~~~~~^~~~~~~~
+[ 65%] Building CXX object CMakeFiles/freenect2.dir/src/resource.cpp.o
+[ 69%] Building CXX object CMakeFiles/freenect2.dir/src/command_transaction.cpp.o
+[ 73%] Building CXX object CMakeFiles/freenect2.dir/src/registration.cpp.o
+[ 78%] Building CXX object CMakeFiles/freenect2.dir/src/logging.cpp.o
+[ 82%] Building CXX object CMakeFiles/freenect2.dir/src/libfreenect2.cpp.o
+[ 86%] Building CXX object CMakeFiles/freenect2.dir/src/turbo_jpeg_rgb_packet_processor.cpp.o
+[ 91%] Building CXX object CMakeFiles/freenect2.dir/src/flextGL.cpp.o
+[ 95%] Building CXX object CMakeFiles/freenect2.dir/src/opengl_depth_packet_processor.cpp.o
+[100%] Linking CXX shared library lib/libfreenect2.so
+[100%] Built target freenect2
++ make install
+[  8%] Built target generate_resources_tool
+[100%] Built target freenect2
+Install the project...
+-- Install configuration: "RelWithDebInfo"
+-- Installing: /home/claude/k2test/f2/lib/libfreenect2.so.0.2.0
+-- Installing: /home/claude/k2test/f2/lib/libfreenect2.so.0.2
+-- Installing: /home/claude/k2test/f2/lib/libfreenect2.so
+-- Installing: /home/claude/k2test/f2/include/libfreenect2
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/led_settings.h
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/frame_listener.hpp
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/frame_listener_impl.h
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/packet_pipeline.h
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/libfreenect2.hpp
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/registration.h
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/logger.h
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/color_settings.h
+-- Up-to-date: /home/claude/k2test/f2/include/libfreenect2
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/export.h
+-- Installing: /home/claude/k2test/f2/include/libfreenect2/config.h
+-- Installing: /home/claude/k2test/f2/lib/cmake/freenect2/freenect2Config.cmake
+-- Installing: /home/claude/k2test/f2/lib/cmake/freenect2/freenect2ConfigVersion.cmake
+-- Installing: /home/claude/k2test/f2/lib/pkgconfig/freenect2.pc
+libfreenect2 installed in /home/claude/k2test/f2
+
+=== 3/5  USB permission rule for the Kinect v2 (password may be asked) (23:18:48)
++ mkdir -p /home/claude/k2test/udev
++ cp /home/claude/k2test/src/libfreenect2/platform/linux/udev/90-kinect2.rules /home/claude/k2test/udev/90-kinect2.rules
++ udevadm control --reload-rules
+/home/claude/kz/scantastic/Kinect-Setup-Linux.sh: line 76: udevadm: command not found
++ udevadm trigger
+/home/claude/kz/scantastic/Kinect-Setup-Linux.sh: line 76: udevadm: command not found
+Rule installed. Unplug the Kinect and plug it in again for it to apply.
+
+=== 4/5  Building the Python half (pylibfreenect2) into the scanner's Python (23:18:48)
++ /home/claude/k2test/env/bin/python -m pip install --upgrade pip
+Requirement already satisfied: pip in /home/claude/k2test/env/lib/python3.12/site-packages (24.0)
+Collecting pip
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 347.3 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3.1
++ /home/claude/k2test/env/bin/python -m pip install numpy<2 Cython<3 setuptools<81 wheel
+Requirement already satisfied: numpy<2 in /home/claude/k2test/env/lib/python3.12/site-packages (1.26.4)
+Collecting Cython<3
+  Downloading Cython-0.29.37-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl.metadata (3.1 kB)
+Collecting setuptools<81
+  Downloading setuptools-80.10.2-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting packaging>=24.0 (from wheel)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Downloading Cython-0.29.37-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 54.7 MB/s  0:00:00
+Downloading setuptools-80.10.2-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 409.7 MB/s  0:00:00
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: setuptools, packaging, Cython, wheel
+
+Successfully installed Cython-0.29.37 packaging-26.4 setuptools-80.10.2 wheel-0.48.0
++ /home/claude/k2test/env/bin/python -m pip uninstall -y pylibfreenect2
+WARNING: Skipping pylibfreenect2 as it is not installed.
++ /home/claude/k2test/env/bin/python -m pip install --no-build-isolation --no-cache-dir pylibfreenect2
+Collecting pylibfreenect2
+  Downloading pylibfreenect2-0.1.4.tar.gz (125 kB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy>=1.7.0 in /home/claude/k2test/env/lib/python3.12/site-packages (from pylibfreenect2) (1.26.4)
+Building wheels for collected packages: pylibfreenect2
+  Building wheel for pylibfreenect2 (pyproject.toml): started
+  Building wheel for pylibfreenect2 (pyproject.toml): finished with status 'done'
+  Created wheel for pylibfreenect2: filename=pylibfreenect2-0.1.4-cp312-cp312-linux_x86_64.whl size=424636 sha256=d8f8b5228c5bf0bacc4b266882e04f9e4a175c96b8662cb8be359a6b76bff3f6
+  Stored in directory: /tmp/pip-ephem-wheel-cache-4ajar90l/wheels/2a/50/09/07b12c5d34afc5ba63150f0f211cdf2667b9a1300a2705f8f2
+Successfully built pylibfreenect2
+Installing collected packages: pylibfreenect2
+Successfully installed pylibfreenect2-0.1.4
+
+=== 5/5  Checking the driver loads (23:18:58)
+[Info] [Freenect2Impl] enumerating devices...
+[Info] [Freenect2Impl] 0 usb devices connected
+[Info] [Freenect2Impl] found 0 devices
+pylibfreenect2 loads; Kinect v2 devices seen: 0
+
+Done. Unplug the Kinect and plug it in again (a Kinect v2 needs a blue USB 3 socket),
+then start Scantastic and choose Camera type: Kinect v1 / v2.

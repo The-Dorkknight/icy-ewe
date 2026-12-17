@@ -1,22 +1,19 @@
-# Made by Repo Pegboard. GitHub reads this file to show "Cite this repository".
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper below."
-title: "icy-ewe"
+message: "If you use or cite this paper, please cite it as below."
+title: "Icy Ewe: 3D scanning on the cheap. A hobbyist's field guide and a defensive publication"
+type: article
+version: "1.2"
+date-released: 2026-12-17
 authors:
-  - family-names: "Armstrong"
-    given-names: "Matthew"
-    alias: "The-Dorkknight"
+  - family-names: Armstrong
+    given-names: Matthew
+    alias: The-Dorkknight
 repository-code: "https://github.com/The-Dorkknight/icy-ewe"
-preferred-citation:
-  type: report
-  title: "Icy Ewe: 3D scanning on the cheap. A hobbyist's field guide and a defensive publication"
-  authors:
-    - family-names: "Armstrong"
-      given-names: "Matthew"
-      alias: "The-Dorkknight"
-  version: "1.1"
-  date-published: 2026-11-13
-  year: 2026
-  url: "https://github.com/The-Dorkknight/icy-ewe"
-  license: CC-BY-SA-4.0
-  abstract: ">-"
+url: "https://github.com/The-Dorkknight/icy-ewe"
+license: CC-BY-SA-4.0
+abstract: "Turning a scratched, second-hand depth camera and a slow laptop into a 3D scanner that doesn't lose the plot. A hobbyist's field guide and a defensive publication describing the methods in Scantastic."
+keywords:
+  - 3D scanning
+  - depth camera
+  - defensive publication
+  - point cloud registration

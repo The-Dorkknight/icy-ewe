@@ -1,0 +1,5 @@
+Clean run (accumulated drift 0.2 deg + 2 mm a frame): frames wrongly named per run (median/max): 0 / 3   checkpoint match (median): 83%   false 'step' alarms: 2 of 8 runs
+one frame's pose jumped 3 deg + 25 mm                   named:   79%   wrong names per run (mean): 0.62   reasons: {'missed': 5, 'pose': 18, 'content': 1}   checkpoint match (median): 79%
+pose jumped at a frame and stayed jumped                named:   46%   wrong names per run (mean): 0.17   found a step: 15 of 24; its frame minus the true one (median): 0.0   checkpoint match (median): 79%
+one frame's depth spoiled (hand + scrambled pixels)     named:  100%   wrong names per run (mean): 0.62   reasons: {'content': 24}
+object bumped 15 deg during one frame                   named:   33%   wrong names per run (mean): 0.62   reasons: {'missed': 16, 'pose': 5, 'content': 3}

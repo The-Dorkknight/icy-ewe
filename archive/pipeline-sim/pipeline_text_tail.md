@@ -1,0 +1,27 @@
+## 13. What this model cannot say (summary)
+
+- Real sensors: only resolution, FOV, range, a quadratic or native noise sigma and quantisation are modelled. Real structured-light/stereo holes, multipath, temperature drift, motion blur, and the Kinect's flying pixels beyond the simulator's recipe are not.
+- Colour: no pictures. The outlines, the edge snapping and every colour-ICP / feature-matching benefit of the real pipeline (which would help the plane-dominated cuts) are unsimulated.
+- Tracker: drift is a random walk of small steps; real failures (slips, lost track, scale error) are not modelled, and the cube's pose error is independent of the scan drift.
+- Registration here is geometry-only point-to-plane ICP with a robust kernel and step gates written by me. The app uses colour ICP, picture features and different checks; absolute m1 values would differ, and the plane-sliding failures of the sphere cut and the wide-room cuts might shrink with colour.
+- Objects: ellipsoid and box piles on a flat table. No hollow, thin, shiny or black objects, no hands.
+- Timings are single-thread on this container's cores, not on a 7th-gen i3. Ratios are more trustworthy than seconds.
+- Small n: 3-8 objects per cell, 2 for the sweeps. Medians of 2-5 objects are not statistics.
+- "Wrap" is a KD-tree distance, "fusion" is a point merge, "m2 leak" counts the table near the base as room.
+
+## 14. Doubtful or wrong things found in the existing modules and docs
+
+1. **`tools/kinect_scene_sim.py` lets the camera enter the furniture and has no minimum range.** My probe: the checkpoint-bench orbit (height 0.28-0.36 m, radius 0.7-0.85 m) at 240 deg puts the camera inside the chair box (median depth 112 mm, 0 object pixels). Frame 16 of yesterday's 24-frame checkpoint runs was therefore garbage, and anything within 0.5 m (a chair top 8 cm from the lens) is rendered although a Kinect v2 returns nothing there. That broke `isolate_subject` in my first test (it locks onto the 8 cm surface). My wrapper clips depth at the sensor minimum and removes any furniture box the orbit passes through (3 of 8 Kinect v2 objects needed it).
+2. **`tools/kinect_scene_sim.py` noise**: the corner term divides by hard-coded 256 and 212 pixels, so it is only right for 512x424. (Irrelevant to my sensors, which replace the noise model, but a trap for the next person.)
+3. **`docs/target-locking.md` and `docs/picture-cube-scaffold.md` measured on a 70 deg arc, next to the designation/front-cube view.** Over a full 360 deg orbit the cylinder lock keeps 91-93% of the object in the median and 22% in the worst frame (yesterday: 98% / 85%), and misses the object's back (completeness 0.83-0.94). The scaffold looks better in a 70 deg arc than all around (thin outlines worst recall 31% here).
+4. **`docs/picture-cube-scaffold.md` says the follow-up cleanup (`_clean`) is untried**, but `tools/scaffold_bench.py` applies `TL._clean` after the hull. The reported leak/recall include it. (My runs use it too and show the no-clean variant: it changes leak by under 1%.)
+5. **`docs/checkpoint-check.md`**: "79% pose, 100% spoiled" used the truth mask (and for spoiled frames a rectangle that keeps the spoil); the app's real cut removes the spoil. With real cuts: 0-33% pose, 0% spoil; false names on clean runs 1.3-5 per run before registration. Also the sabotaged hand patch is at 0.35 m, below the Kinect's range.
+6. **`tools/lock_bench.py`: `isolate_subject` recall changes with drift (98.3% exact vs 17.5% drifting in `docs/lock-bench-results.txt`)** although `isolate_subject` never uses the pose. I did not find the cause (the drift runs draw different random objects because `small_motion` consumes the same generator); in my runs the isolate recall is pose-independent. Treat that table row as not reliable.
+7. `scantastic.register_and_merge` pairs frame 0 with every later frame as a loop candidate; on a 360 deg orbit most of those pairs have almost no overlap (their ICP accepts or rejects by the fitness and rmse checks). I used a smaller set of closures (skip-2 and last/first); I did not test the app's full set.
+8. In my own code (so it can be checked): ICP robustness needed a Tukey kernel and step gates, without which the object-only registrations had single failed steps of 12-160 deg. The app's colour ICP would behave differently.
+
+## 15. Files
+
+- `tools/pipeline_sim.py` (experiments, PARAMS imported from `tools/pipeline_params.py`), `tools/pipeline_lib.py` (scene, sensors, cuts, registration, fusion, wraps, audit), `tools/pipeline_params.py` (every assumed number, SENSORS), `tools/pipeline_extra.py` (wrap without polish), `tools/pipeline_report.py`, `tools/pipeline_compose.py`, `tools/pipeline_text_head.md`, `tools/pipeline_text_tail.md`
+- `results/pipeline_results.json` (aggregated tables + raw per-object rows), `results/RESULTS_pipeline.md`, `results/fig1_registration_by_cut.png`, `results/fig2_pipeline_error.png`, `results/run_all.sh`, logs `results/run*.log`, `results/extra_nopolish*.json`
+- Reproduce: `python tools/pipeline_sim.py A SENSOR hand|turn N full|mid|lite|reg`, then `python tools/pipeline_report.py winner TAG`, `python tools/pipeline_sim.py B ...`, `python tools/pipeline_report.py report`, `python tools/pipeline_compose.py`. The Kinect v2 scenes for objects 0, 1, 2, 4, 6 were first built by an earlier version of `build_scene` (same objects and orbits, different noise draws), so a rebuild gives the same shapes but not bit-identical noise.

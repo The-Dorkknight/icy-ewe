@@ -1,0 +1,20 @@
+
+Exact camera poses   (designated 16, refused 0; frames {'tracked': 144, 'refound': 0, 'unsure': 0})
+method         recall med   worst  leak med px  leak worst  kept med     ms
+old_isolate         98.3%    0.0%        37822       51816     42052    2.4
+locked              98.1%   85.3%            0           0      4974   23.9
+
+Tracker drifting (0.3 deg + 3 mm per picture, made-up)   (designated 16, refused 0; frames {'tracked': 144, 'refound': 0, 'unsure': 0})
+method         recall med   worst  leak med px  leak worst  kept med     ms
+old_isolate         17.5%    0.0%        35833       45939     36500    2.2
+locked              98.0%   60.2%            0        3065      4229   22.9
+
+Tracker drifting, 10% of pictures lost   (designated 16, refused 0; frames {'tracked': 130, 'refound': 9, 'unsure': 5})
+method         recall med   worst  leak med px  leak worst  kept med     ms
+old_isolate         17.5%    0.0%        35833       45939     36500    2.3
+locked              97.9%    0.0%            0        3065      4202   23.4
+
+Bad tracker (0.8 deg + 8 mm per picture)   (designated 16, refused 0; frames {'tracked': 144, 'refound': 0, 'unsure': 0})
+method         recall med   worst  leak med px  leak worst  kept med     ms
+old_isolate         17.5%    0.0%        35833       45939     36500    2.3
+locked              97.7%   45.6%            0        4557      4360   23.9

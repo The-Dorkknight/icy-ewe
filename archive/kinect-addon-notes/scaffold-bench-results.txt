@@ -1,0 +1,63 @@
+
+5 pictures, outline 6 px too fat (generous paint)   (12 objects; scaffold volume median 10.66 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.3
+cylinder          95.6%   70.9%            0           0        0.74x   23.2
+scaffold          99.7%   96.8%         1337        2377        1.06x   16.9
+both              98.1%   84.0%            0           0        0.77x   39.2
+
+5 pictures, outline exact   (12 objects; scaffold volume median 7.18 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.2
+cylinder          95.6%   70.9%            0           0        0.74x   21.1
+scaffold          99.7%   96.8%          491        1213        0.92x   14.7
+both              98.1%   84.0%            0           0        0.77x   34.8
+
+5 pictures, outline exact, no disagreement allowed   (12 objects; scaffold volume median 5.72 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.1
+cylinder          95.6%   70.9%            0           0        0.74x   19.9
+scaffold          99.7%   96.8%          210         838        0.85x   14.3
+both              98.1%   84.0%            0           0        0.77x   32.9
+
+5 pictures, outline 4 px too thin (paint cuts into the object)   (12 objects; scaffold volume median 5.26 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.3
+cylinder          95.6%   70.9%            0           0        0.74x   23.0
+scaffold          99.5%   92.3%          110         598        0.83x   16.9
+both              98.1%   83.8%            0           0        0.77x   38.8
+
+5 pictures, outline 4 px too thin, no disagreement allowed   (12 objects; scaffold volume median 4.20 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.0
+cylinder          95.6%   70.9%            0           0        0.74x   19.6
+scaffold          97.7%   60.8%            0         313        0.78x   14.3
+both              95.7%   58.1%            0           0        0.74x   32.9
+
+3 pictures only (front, left, top)   (12 objects; scaffold volume median 19.13 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate        0.0%    0.0%        38988       53300        6.16x    2.3
+cylinder          97.6%   69.5%            0        5932        0.77x   22.7
+scaffold          99.8%   95.8%         2382        4931        1.16x   16.7
+both              99.4%   88.4%            0        3045        0.78x   38.8
+
+2 pictures only (front, left)   (11 objects; scaffold volume median 35.62 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate        0.0%    0.0%        39824       54744        7.21x    2.4
+cylinder          98.8%   56.1%            0         748        0.74x   23.6
+scaffold          99.8%   97.0%         5321       16706        1.83x   17.2
+both              99.5%   80.9%            0         947        0.76x   40.2
+
+5 pictures, outline 6 px too fat, cube poses badly off (2 deg + 20 mm)   (12 objects; scaffold volume median 10.19 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.4
+cylinder          95.6%   70.9%            0           0        0.74x   23.4
+scaffold          99.7%   96.8%         1124        2283        1.01x   17.1
+both              98.1%   84.0%            0           0        0.77x   39.8
+
+5 pictures, fat paint, bad scan tracker (0.8 deg + 8 mm a picture)   (12 objects; scaffold volume median 10.66 litre)
+method       recall med   worst  leak med px  leak worst  kept/object     ms
+old_isolate       95.3%    0.0%        38342       46349        7.55x    2.3
+cylinder          95.0%   54.8%            0        5232        0.74x   22.3
+scaffold          99.7%   77.1%         1394        2759        1.05x   16.0
+both              97.8%   70.3%            0        2211        0.77x   37.5
